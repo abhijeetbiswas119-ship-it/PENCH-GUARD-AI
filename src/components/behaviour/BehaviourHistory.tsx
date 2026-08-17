@@ -86,7 +86,7 @@ export function BehaviourHistory({ tigerId }: { tigerId: string }) {
   );
 }
 
-function Box({ label, value, tone }: { label: string; value: string; tone?: "warn" }) {
+function Box({ label, value, tone }: { label: string; value: string; tone?: "warn" | undefined }) {
   return (
     <div className="rounded-lg border border-border bg-surface-2/40 p-3">
       <div className="label-eyebrow">{label}</div>
