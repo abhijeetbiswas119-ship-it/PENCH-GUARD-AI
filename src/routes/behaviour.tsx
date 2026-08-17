@@ -45,7 +45,7 @@ export const Route = createFileRoute("/behaviour")({
       },
     ],
   }),
-  component: BehaviourPage;
+  component: BehaviourPage,
 });
 
 const filters: { key: "all" | BehaviourState | "anomaly"; label: string }[] = [
