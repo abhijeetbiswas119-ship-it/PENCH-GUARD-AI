@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as BehaviourRouteImport } from './routes/behaviour'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as ProcessingRouteImport } from './routes/processing'
@@ -34,6 +35,11 @@ const AlertsRoute = AlertsRouteImport.update({
 const AnalyticsRoute = AnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BehaviourRoute = BehaviourRouteImport.update({
+  id: '/behaviour',
+  path: '/behaviour',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntelligenceRoute = IntelligenceRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/analytics': typeof AnalyticsRoute
+  '/behaviour': typeof BehaviourRoute
   '/intelligence': typeof IntelligenceRoute
   '/map': typeof MapRoute
   '/processing': typeof ProcessingRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/analytics': typeof AnalyticsRoute
+  '/behaviour': typeof BehaviourRoute
   '/intelligence': typeof IntelligenceRoute
   '/map': typeof MapRoute
   '/processing': typeof ProcessingRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/analytics': typeof AnalyticsRoute
+  '/behaviour': typeof BehaviourRoute
   '/intelligence': typeof IntelligenceRoute
   '/map': typeof MapRoute
   '/processing': typeof ProcessingRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts'
     | '/analytics'
+    | '/behaviour'
     | '/intelligence'
     | '/map'
     | '/processing'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts'
     | '/analytics'
+    | '/behaviour'
     | '/intelligence'
     | '/map'
     | '/processing'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts'
     | '/analytics'
+    | '/behaviour'
     | '/intelligence'
     | '/map'
     | '/processing'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertsRoute: typeof AlertsRoute
   AnalyticsRoute: typeof AnalyticsRoute
+  BehaviourRoute: typeof BehaviourRoute
   IntelligenceRoute: typeof IntelligenceRoute
   MapRoute: typeof MapRoute
   ProcessingRoute: typeof ProcessingRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/analytics'
       fullPath: '/analytics'
       preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/behaviour': {
+      id: '/behaviour'
+      path: '/behaviour'
+      fullPath: '/behaviour'
+      preLoaderRoute: typeof BehaviourRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intelligence': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertsRoute: AlertsRoute,
   AnalyticsRoute: AnalyticsRoute,
+  BehaviourRoute: BehaviourRoute,
   IntelligenceRoute: IntelligenceRoute,
   MapRoute: MapRoute,
   ProcessingRoute: ProcessingRoute,
