@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as IntelligenceRouteImport } from './routes/intelligence'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as ProcessingRouteImport } from './routes/processing'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as SystemRouteImport } from './routes/system'
+import { Route as DatabaseIndexRouteImport } from './routes/database.index'
+import { Route as DatabaseTigerIdRouteImport } from './routes/database.$tigerId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntelligenceRoute = IntelligenceRouteImport.update({
+  id: '/intelligence',
+  path: '/intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcessingRoute = ProcessingRouteImport.update({
+  id: '/processing',
+  path: '/processing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemRoute = SystemRouteImport.update({
+  id: '/system',
+  path: '/system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatabaseIndexRoute = DatabaseIndexRouteImport.update({
+  id: '/database/',
+  path: '/database/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatabaseTigerIdRoute = DatabaseTigerIdRouteImport.update({
+  id: '/database/$tigerId',
+  path: '/database/$tigerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/analytics': typeof AnalyticsRoute
+  '/intelligence': typeof IntelligenceRoute
+  '/map': typeof MapRoute
+  '/processing': typeof ProcessingRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system': typeof SystemRoute
+  '/database/$tigerId': typeof DatabaseTigerIdRoute
+  '/database/': typeof DatabaseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/analytics': typeof AnalyticsRoute
+  '/intelligence': typeof IntelligenceRoute
+  '/map': typeof MapRoute
+  '/processing': typeof ProcessingRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system': typeof SystemRoute
+  '/database/$tigerId': typeof DatabaseTigerIdRoute
+  '/database': typeof DatabaseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/analytics': typeof AnalyticsRoute
+  '/intelligence': typeof IntelligenceRoute
+  '/map': typeof MapRoute
+  '/processing': typeof ProcessingRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system': typeof SystemRoute
+  '/database/$tigerId': typeof DatabaseTigerIdRoute
+  '/database/': typeof DatabaseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/analytics'
+    | '/intelligence'
+    | '/map'
+    | '/processing'
+    | '/reports'
+    | '/review'
+    | '/system'
+    | '/database/$tigerId'
+    | '/database/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alerts'
+    | '/analytics'
+    | '/intelligence'
+    | '/map'
+    | '/processing'
+    | '/reports'
+    | '/review'
+    | '/system'
+    | '/database/$tigerId'
+    | '/database'
+  id:
+    | '__root__'
+    | '/'
+    | '/alerts'
+    | '/analytics'
+    | '/intelligence'
+    | '/map'
+    | '/processing'
+    | '/reports'
+    | '/review'
+    | '/system'
+    | '/database/$tigerId'
+    | '/database/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
+  AnalyticsRoute: typeof AnalyticsRoute
+  IntelligenceRoute: typeof IntelligenceRoute
+  MapRoute: typeof MapRoute
+  ProcessingRoute: typeof ProcessingRoute
+  ReportsRoute: typeof ReportsRoute
+  ReviewRoute: typeof ReviewRoute
+  SystemRoute: typeof SystemRoute
+  DatabaseTigerIdRoute: typeof DatabaseTigerIdRoute
+  DatabaseIndexRoute: typeof DatabaseIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence': {
+      id: '/intelligence'
+      path: '/intelligence'
+      fullPath: '/intelligence'
+      preLoaderRoute: typeof IntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/processing': {
+      id: '/processing'
+      path: '/processing'
+      fullPath: '/processing'
+      preLoaderRoute: typeof ProcessingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system': {
+      id: '/system'
+      path: '/system'
+      fullPath: '/system'
+      preLoaderRoute: typeof SystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/database/': {
+      id: '/database/'
+      path: '/database'
+      fullPath: '/database/'
+      preLoaderRoute: typeof DatabaseIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/database/$tigerId': {
+      id: '/database/$tigerId'
+      path: '/database/$tigerId'
+      fullPath: '/database/$tigerId'
+      preLoaderRoute: typeof DatabaseTigerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
+  AnalyticsRoute: AnalyticsRoute,
+  IntelligenceRoute: IntelligenceRoute,
+  MapRoute: MapRoute,
+  ProcessingRoute: ProcessingRoute,
+  ReportsRoute: ReportsRoute,
+  ReviewRoute: ReviewRoute,
+  SystemRoute: SystemRoute,
+  DatabaseTigerIdRoute: DatabaseTigerIdRoute,
+  DatabaseIndexRoute: DatabaseIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
