@@ -7,6 +7,7 @@ import { StatusDot } from "@/components/kit/StatusDot";
 import { ConfidenceBar } from "@/components/kit/ConfidenceBar";
 import { StripeMatchPanel } from "@/components/tiger/StripeMatchPanel";
 import { MovementTimeline } from "@/components/analytics/MovementTimeline";
+import { BehaviourHistory } from "@/components/behaviour/BehaviourHistory";
 import { alerts, auditTrail, tigerById, trapImages } from "@/data/demo";
 
 export const Route = createFileRoute("/database/$tigerId")({
@@ -84,6 +85,7 @@ function TigerProfile() {
           <TabsList className="flex-wrap bg-surface-2/60">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="images">Images</TabsTrigger>
+            <TabsTrigger value="behaviour">Behaviour &amp; Condition</TabsTrigger>
             <TabsTrigger value="movement">Movement</TabsTrigger>
             <TabsTrigger value="occupancy">Occupancy</TabsTrigger>
             <TabsTrigger value="alerts">Alerts</TabsTrigger>
@@ -117,6 +119,10 @@ function TigerProfile() {
                 />
               ))}
             </div>
+          </TabsContent>
+
+          <TabsContent value="behaviour" className="mt-4">
+            <BehaviourHistory tigerId={tiger.id} />
           </TabsContent>
 
           <TabsContent value="movement" className="mt-4">

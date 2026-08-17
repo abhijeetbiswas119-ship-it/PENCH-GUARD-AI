@@ -6,6 +6,7 @@ import { ReserveMap } from "@/components/map/ReserveMap";
 import { TigerPanel } from "@/components/tiger/TigerPanel";
 import { stations, tigers } from "@/data/demo";
 import { StatusDot } from "@/components/kit/StatusDot";
+import { MapBehaviourAlerts } from "@/components/behaviour/MapBehaviourAlerts";
 
 export const Route = createFileRoute("/map")({
   head: () => ({
@@ -50,6 +51,7 @@ function MapPage() {
           }}
         />
         <div className="space-y-4">
+          <MapBehaviourAlerts onFocusTiger={setSelected} />
           {tiger ? (
             <TigerPanel tiger={tiger} onClose={() => setSelected("all")} />
           ) : (

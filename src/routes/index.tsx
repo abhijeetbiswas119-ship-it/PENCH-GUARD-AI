@@ -12,6 +12,7 @@ import { SurveyEffortCard } from "@/components/analytics/SurveyEffortCard";
 import { PipelineNarrative } from "@/components/kit/PipelineNarrative";
 import { alerts, cycle, kpis, tigers } from "@/data/demo";
 import { ConfidenceBar } from "@/components/kit/ConfidenceBar";
+import { BehaviourWidget } from "@/components/behaviour/BehaviourWidget";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -156,7 +157,10 @@ function Overview() {
             ))}
           </div>
         </div>
-        <SurveyEffortCard />
+        <div className="space-y-4">
+          <BehaviourWidget />
+          <SurveyEffortCard />
+        </div>
       </section>
     </div>
   );
